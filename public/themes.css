@@ -1,0 +1,169 @@
+/* Four shop looks. Each one only overrides the tokens declared in app.css, plus a few
+   small signature touches. Body font stays Hanken Grotesk everywhere; the display font
+   and the palette carry the personality. */
+
+@font-face { font-family: "Oswald"; src: url("/fonts/oswald-latin-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Outfit"; src: url("/fonts/outfit-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Josefin Sans"; src: url("/fonts/josefin-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+
+/* ============================================================ barber
+   Dark leather and brass. Condensed caps, square corners. */
+html[data-style="barber"] {
+  color-scheme: dark;
+  --bg: #14120f;
+  --surface: #1e1b16;
+  --sunken: #28241d;
+  --ink: #f3eee4;
+  --ink-2: #b6ab9a;
+  --line: #3a342a;
+  --line-strong: #84796a;
+  --accent: #d4a24c;
+  --accent-hover: #e4b862;
+  --on-accent: #17120a;
+  --accent-soft: #2f2716;
+  --focus: #f0c36a;
+  --ok: #7ad6a2;
+  --ok-soft: #17301f;
+  --warn: #f2bd62;
+  --warn-soft: #36280e;
+  --danger: #ff9488;
+  --danger-soft: #3c1c18;
+  --on-danger: #2a0a07;
+  --toast-bg: #f3eee4;
+  --toast-fg: #14120f;
+  --hero-from: #2c2418;
+  --hero-to: #14120f;
+  --font-display: "Oswald", "Arial Narrow", system-ui, sans-serif;
+  --display-weight: 600;
+  --display-case: uppercase;
+  --display-tracking: 0.05em;
+  --h1-size: clamp(1.9rem, 7.5vw, 2.5rem);
+  --radius: 6px;
+  --radius-sm: 4px;
+  --bw: 1px;
+  --shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+}
+html[data-style="barber"] h2 { font-size: 1.125rem; letter-spacing: 0.08em; color: var(--accent); }
+html[data-style="barber"] .btn { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9375rem; }
+html[data-style="barber"] .btn.small { font-size: 0.875rem; }
+
+/* ============================================================ salon
+   Warm ivory, clay accent, an editorial serif. */
+html[data-style="salon"] {
+  --bg: #f7f3ec;
+  --surface: #fffdf9;
+  --sunken: #eee7db;
+  --ink: #2a211b;
+  --ink-2: #66594e;
+  --line: #e2d9ca;
+  --line-strong: #8f816f;
+  --accent: #8a4b32;
+  --accent-hover: #6f3a26;
+  --on-accent: #ffffff;
+  --accent-soft: #f1e2d7;
+  --focus: #8a4b32;
+  --hero-from: #e6d5c0;
+  --hero-to: #f3e9dc;
+  --toast-bg: #2a211b;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --display-weight: 600;
+  --display-case: none;
+  --display-tracking: 0;
+  --h1-size: clamp(2.25rem, 9vw, 3rem);
+  --radius: 4px;
+  --radius-sm: 3px;
+  --bw: 1px;
+  --shadow: 0 1px 2px rgb(42 33 27 / 0.06), 0 10px 24px rgb(42 33 27 / 0.08);
+}
+html[data-style="salon"] h1 { line-height: 1; }
+html[data-style="salon"] h2 { font-size: 1.625rem; font-weight: 600; margin-bottom: 14px; }
+html[data-style="salon"] .btn { letter-spacing: 0.02em; }
+html[data-style="salon"] .ticket-time { font-weight: 500; }
+
+/* ============================================================ nails
+   Soft blush, berry accent, round everything, a polish dot per service. */
+html[data-style="nails"] {
+  --bg: #fdf5f3;
+  --surface: #ffffff;
+  --sunken: #f7e9e6;
+  --ink: #2a1f24;
+  --ink-2: #67525c;
+  --line: #f0dbd8;
+  --line-strong: #98798a;
+  --accent: #a62c5b;
+  --accent-hover: #86204a;
+  --on-accent: #ffffff;
+  --accent-soft: #fbe3ec;
+  --focus: #a62c5b;
+  --hero-from: #f9d3df;
+  --hero-to: #fde8d8;
+  --toast-bg: #2a1f24;
+  --font-display: "Outfit", "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 600;
+  --display-case: none;
+  --display-tracking: -0.01em;
+  --h1-size: clamp(1.9rem, 7.5vw, 2.5rem);
+  --radius: 20px;
+  --radius-sm: 14px;
+  --bw: 1px;
+  --shadow: 0 2px 4px rgb(120 40 70 / 0.05), 0 14px 30px rgb(120 40 70 / 0.1);
+}
+html[data-style="nails"] h2 { font-size: 1.25rem; }
+html[data-style="nails"] .slot { border-radius: 999px; }
+html[data-style="nails"] .btn { border-radius: 999px; }
+html[data-style="nails"] .chip { border-radius: 18px; }
+html[data-style="nails"] .choice:not(.pick)::before {
+  content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.85) 0 14%, transparent 15%), var(--dot, #f2a3bd);
+}
+html[data-style="nails"] .choice:nth-child(5n + 1) { --dot: #f2a3bd; }
+html[data-style="nails"] .choice:nth-child(5n + 2) { --dot: #f6c29b; }
+html[data-style="nails"] .choice:nth-child(5n + 3) { --dot: #c7b1ee; }
+html[data-style="nails"] .choice:nth-child(5n + 4) { --dot: #9fd9bf; }
+html[data-style="nails"] .choice:nth-child(5n) { --dot: #a3cdee; }
+
+/* ============================================================ makeup
+   Editorial: paper white, black ink, hairlines, spaced capitals. */
+html[data-style="makeup"] {
+  --bg: #fbf9f6;
+  --surface: #ffffff;
+  --sunken: #f1ede6;
+  --ink: #141211;
+  --ink-2: #5a554f;
+  --line: #e6e0d6;
+  --line-strong: #8a8378;
+  --accent: #141211;
+  --accent-hover: #3b3631;
+  --on-accent: #ffffff;
+  --accent-soft: #f1e8d5;
+  --focus: #8a6a2f;
+  --hero-from: #efe6d3;
+  --hero-to: #fbf9f6;
+  --toast-bg: #141211;
+  --font-display: "Josefin Sans", "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-case: uppercase;
+  --display-tracking: 0.14em;
+  --h1-size: clamp(1.6rem, 6.5vw, 2.1rem);
+  --radius: 0;
+  --radius-sm: 0;
+  --bw: 1px;
+  --shadow: 0 1px 0 rgb(20 18 17 / 0.04), 0 12px 28px rgb(20 18 17 / 0.07);
+}
+html[data-style="makeup"] .brand { font-size: 0.9375rem; letter-spacing: 0.1em; }
+html[data-style="makeup"] h2 { font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.16em; }
+html[data-style="makeup"] .btn { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.8125rem; font-weight: 600; }
+html[data-style="makeup"] .btn.small { font-size: 0.75rem; }
+html[data-style="makeup"] .ticket-time { font-weight: 300; letter-spacing: 0.06em; }
+html[data-style="makeup"] .ticket-top { border-bottom: 1px solid #b89a5a; }
+html[data-style="makeup"] .hero-cover::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: #b89a5a; }
+
+/* ============================================ style picker preview cards */
+
+.sw { flex: none; display: grid; place-items: center; width: 64px; height: 48px; border-radius: 8px; border: 1px solid rgb(0 0 0 / 0.16); font-size: 1.5rem; line-height: 1; }
+.sw::after { content: "Aa"; }
+.sw[data-for="barber"] { background: #14120f; color: #d4a24c; font-family: "Oswald", sans-serif; font-weight: 600; text-transform: uppercase; }
+.sw[data-for="salon"] { background: #f7f3ec; color: #8a4b32; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 1.875rem; }
+.sw[data-for="nails"] { background: linear-gradient(135deg, #f9d3df, #fde8d8); color: #a62c5b; font-family: "Outfit", sans-serif; font-weight: 600; }
+.sw[data-for="makeup"] { background: #fbf9f6; color: #141211; font-family: "Josefin Sans", sans-serif; font-weight: 400; letter-spacing: 0.1em; border-color: #b89a5a; }
